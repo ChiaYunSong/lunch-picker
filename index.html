@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>午餐抽籤 Lunch Picker</title>
+<meta name="claude:search" content="中英雙語的午餐抽籤小工具（Lunch Picker），給同一個團體共用：大家打開都有同一份預設店家清單，按一下隨機抽出今天吃什麼。可用多個標籤篩選、自己暫時排除某家店、避開兩天內吃過的店，維護者可在管理區修改清單並匯出新版網頁。紅黃配色的大型抽籤機畫面，類似轉盤或籤筒。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e5,#1d1410);--ink:light-dark(#2a1a12,#fbeee0);--red:light-dark(#d9361f,#e8492f);--yel:#ffc533;--card:light-dark(#ffffff,#2b1e18);--line:light-dark(#efdcc2,#47342a);--mute:light-dark(#7a6252,#c4ab98)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script id="data" type="application/json">{"stores":[{"id":"s1","name":"鳳城燒臘粵菜","nick":"Prof. shop","tags":["燒臘 BBQ","便當 Bento","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/1EEjB7USCZEm9jLN7"},{"id":"s2","name":"八方雲集 大安辛亥店","nick":"BaFung","tags":["鍋貼水餃 Dumplings","麵食 Noodles","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/ouH5PiirGGBreQEh7"},{"id":"s3","name":"I’m Pasta 和平店","nick":"","tags":["義大利麵 Pasta","西式 Western"],"note":"","map":"https://maps.app.goo.gl/euWPaprdcct3fsyDA"},{"id":"s4","name":"燉飯便當","nick":"new shop","tags":["燉飯 Risotto","便當 Bento","西式 Western"],"note":"Google 地圖上找不到 Not on Google Maps","map":""},{"id":"s5","name":"台大活大","nick":"Cafeteria","tags":["美食街 Food court"],"note":"","map":"https://maps.app.goo.gl/zgz474DAuHj3mceQ9"}],"sample":false}</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:#fff;padding:20px 0 36px}
+.top{display:flex;justify-content:flex-end;margin-bottom:8px}
+.lang{display:flex;background:rgba(0,0,0,.2);border-radius:99px;padding:3px}
+.lang button{min-height:38px;padding:0 14px;border-radius:99px;background:transparent;color:#fff;font-weight:700;font-size:14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--red)}
+.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px;font-weight:900}
+.hero p{margin:0;opacity:.9}
+.machine{margin-top:22px;background:#9e2412;border-radius:24px;padding:18px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.screen{background:var(--yel);color:#2a1a12;border-radius:16px;min-height:200px;display:grid;place-items:center;text-align:center;padding:20px;overflow:hidden}
+#pick{font-size:clamp(36px,9vw,72px);font-weight:900;line-height:1.1;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+#pick.spin{filter:blur(1px);opacity:.75}
+#pickSub{margin:8px 0 0;font-weight:500;min-height:1.5em}
+#pickMap{display:inline-block;margin-top:8px;color:#2a1a12;font-weight:700}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#go{background:#fff;color:var(--red);font-weight:900;font-size:22px;padding:10px 34px;box-shadow:0 5px 0 #6e180b}
+#go:active{transform:translateY(3px);box-shadow:0 2px 0 #6e180b}
+#go:disabled{opacity:.6}
+.ctrl label{display:flex;gap:8px;align-items:center;color:#fff;min-height:44px}
+.ctrl input[type=checkbox]{width:20px;height:20px;accent-color:var(--yel)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:rgba(255,255,255,.15);color:#fff;padding:6px 14px;border-radius:99px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--yel);color:#2a1a12}
+</style>
+<header class="hero">
+<div class="wrap">
+<div class="top"><div class="lang" role="group" aria-label="Language 語言"><button type="button" data-l="zh" aria-pressed="true">中文</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div>
+<h1 data-i="h1">今天中午吃什麼？</h1>
+<p data-i="lead">從大家常去的店裡抽一家，不用再想了。</p>
+<div class="machine">
+<div class="screen" aria-live="polite"><div><p id="pick" data-i="press">按下抽籤</p><p id="pickSub"></p><a id="pickMap" hidden target="_blank" rel="noopener"></a></div></div>
+<div class="ctrl">
+<button id="go" type="button" data-i="go">抽！</button>
+<label><input type="checkbox" id="avoid" checked> <span data-i="avoid">避開兩天內吃過的</span></label>
+</div>
+<div class="chips" id="chips"></div>
+</div>
+</div>
+</header>
+
+<style>
+main{padding:28px 0 48px}
+h2{font-size:24px;margin:0 0 4px}
+.hint{color:var(--mute);margin:0 0 14px;font-size:14px}
+.banner{background:var(--card);border:2px solid var(--yel);border-radius:14px;padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+#list li.off{opacity:.5}
+#list .nm{font-weight:700;font-size:17px}
+#list .nk{font-weight:500;color:var(--mute);margin-left:6px;font-size:15px}
+#list .meta{color:var(--mute);font-size:14px}
+.tag{display:inline-block;background:var(--yel);color:#2a1a12;border-radius:6px;padding:0 8px;font-size:13px;font-weight:700;margin:2px 6px 2px 0}
+#list input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+.acts{display:flex;gap:6px;align-items:center}
+.acts a{color:var(--red);font-weight:700;font-size:14px;padding:10px 4px}
+.acts button{min-width:44px;background:transparent;color:var(--mute);border:1px solid var(--line);padding:0 10px}
+.btn{background:var(--red);color:#fff;font-weight:700;padding:0 18px}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:0 14px}
+#status{font-size:14px;color:var(--mute);display:block;margin-top:12px}
+</style>
+<main class="wrap">
+<h2 data-i="list">店家清單</h2>
+<p class="hint" data-i="hint">取消勾選＝我這次不抽這家，只影響你自己，不會改到別人的清單。</p>
+<div class="banner" id="bCustom" hidden><span id="bText"></span><button class="ghost" id="reset" type="button"></button></div>
+<ul id="list"></ul>
+<span id="status"></span>
+
+<style>
+details{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details h3{font-size:17px;margin:18px 0 6px}
+form.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+form.add input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+form.add .w{grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+textarea{width:100%;min-height:110px;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);font:13px/1.4 ui-monospace,monospace}
+@media(max-width:560px){form.add{grid-template-columns:minmax(0,1fr)}}
+</style>
+<details id="admin">
+<summary data-i="adm">管理清單（給負責維護的人）</summary>
+<p class="hint" id="admHint"></p>
+<h3 id="formTitle" data-i="addT">新增店家</h3>
+<form class="add" id="add">
+<input id="fName" required maxlength="40" data-p="pName" placeholder="店名">
+<input id="fNick" maxlength="30" data-p="pNick" placeholder="綽號／英文名（選填）">
+<input class="w" id="fTags" maxlength="120" data-p="pTags" placeholder="標籤，用逗號分開（例：麵食, 中式）">
+<input id="fNote" maxlength="80" data-p="pNote" placeholder="備註（選填）">
+<input id="fMap" maxlength="300" type="url" data-p="pMap" placeholder="Google 地圖連結（選填）">
+<div class="row w"><button class="btn" id="fBtn" type="submit" data-i="add">新增</button><button class="ghost" id="fCancel" type="button" hidden data-i="cancel">取消修改</button><button class="ghost" id="undo" type="button" hidden data-i="undo">復原刪除</button></div>
+</form>
+<h3 data-i="expT">更新給所有人（GitHub）</h3>
+<p class="hint" data-i="expHint">改好之後，把新版 index.html 覆蓋到 GitHub 上，大家重新整理就會看到新清單。</p>
+<div class="row"><button class="btn" id="copyHtml" type="button" data-i="copyHtml">複製新版 index.html</button><button class="ghost" id="dl" type="button" hidden data-i="dl">下載 index.html</button></div>
+<h3 data-i="bk">備份／匯入</h3>
+<textarea id="io"></textarea>
+<div class="row"><button class="ghost" id="copy" type="button" data-i="copy">複製</button><button class="ghost" id="imp" type="button" data-i="imp">匯入</button></div>
+</details>
+</main>
+
+<script>
+{
+const TEMPLATE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const T={
+zh:{h1:'今天中午吃什麼？',lead:'從大家常去的店裡抽一家，不用再想了。',press:'按下抽籤',go:'抽！',again:'再抽一次',avoid:'避開兩天內吃過的',all:'全部',filter:'標籤篩選（可複選）',list:'店家清單',hint:'取消勾選＝我這次不抽這家，只影響你自己，不會改到別人的清單。',map:'地圖',adm:'管理清單（給負責維護的人）',admCloud:'這裡的修改會直接同步給所有打開這個網頁的人。',admLocal:'這裡的修改先存在你這台裝置。要讓大家都看到，請用下方「更新給所有人」。',addT:'新增店家',editT:'修改店家',pName:'店名',pNick:'綽號／英文名（選填）',pTags:'標籤，用逗號分開（例：麵食, 中式）',pNote:'備註（選填）',pMap:'Google 地圖連結（選填）',add:'新增',saveEdit:'儲存修改',cancel:'取消修改',undo:'復原刪除',expT:'更新給所有人（GitHub）',expHint:'改好之後，把新版 index.html 覆蓋到 GitHub 上，大家重新整理就會看到新清單。',copyHtml:'複製新版 index.html',dl:'下載 index.html',bk:'備份／匯入',copy:'複製',copied:'已複製',imp:'匯入',empty:'清單是空的，請到下方「管理清單」新增店家。',none:'目前沒有可抽的店家',chosen:'就決定是你了',include:'納入抽籤：',edit:'改',del:'刪',editL:'修改 ',delL:'刪除 ',custom:'你正在使用這台裝置上修改過的清單。',customNew:'預設清單已經更新，你目前用的是自己修改過的版本。',reset:'恢復預設清單',useNew:'改用新的預設清單',sCloud:'已連上雲端，管理清單的修改會同步給所有人',sSaving:'儲存中…',sSaved:'已儲存，所有人都會看到',sLocalSaved:'已存在這台裝置',sRO:'你只有檢視權限，修改只存在這台裝置',sConf:'清單在別處被更新，已載入最新版本',sFail:'雲端儲存失敗，已先存在這台裝置',sBad:'匯入格式不對，請貼上「備份」裡的那種文字'},
+en:{h1:'What’s for lunch?',lead:'Draw one of the group’s usual places and stop deciding.',press:'Press to draw',go:'Draw!',again:'Draw again',avoid:'Skip places I ate at in the last 2 days',all:'All',filter:'Filter by tags (pick several)',list:'Places',hint:'Untick a place to leave it out of your draws. It only affects you, not anyone else’s list.',map:'Map',adm:'Manage list (for whoever maintains it)',admCloud:'Changes here sync to everyone who opens this page.',admLocal:'Changes here are saved on this device first. To update everyone, use “Update for everyone” below.',addT:'Add a place',editT:'Edit place',pName:'Name',pNick:'Nickname / English name (optional)',pTags:'Tags, comma separated (e.g. noodles, Chinese)',pNote:'Note (optional)',pMap:'Google Maps link (optional)',add:'Add',saveEdit:'Save',cancel:'Cancel edit',undo:'Undo delete',expT:'Update for everyone (GitHub)',expHint:'When you’re done, replace index.html on GitHub with the new one. Everyone sees the new list after a refresh.',copyHtml:'Copy new index.html',dl:'Download index.html',bk:'Backup / import',copy:'Copy',copied:'Copied',imp:'Import',empty:'The list is empty. Add places under “Manage list” below.',none:'Nothing to draw from right now',chosen:'This is the one',include:'Include in draw: ',edit:'Edit',del:'Del',editL:'Edit ',delL:'Delete ',custom:'You’re using a list you edited on this device.',customNew:'The default list has been updated; you’re still on your edited copy.',reset:'Restore default list',useNew:'Switch to new default',sCloud:'Connected: list changes sync to everyone',sSaving:'Saving…',sSaved:'Saved for everyone',sLocalSaved:'Saved on this device',sRO:'View-only access: changes stay on this device',sConf:'The list was updated elsewhere; loaded the latest version',sFail:'Cloud save failed; saved on this device for now',sBad:'That format isn’t right. Paste text like the one in Backup.'}};
+const $=s=>document.getElementById(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS='lunchPicker.custom',OK='lunchPicker.off',RK='lunchPicker.recent',LK='lunchPicker.lang',DAYS=2;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const splitTags=v=>[...new Set(String(v||'').split(/[,，、;；]/).map(x=>x.trim().slice(0,24)).filter(Boolean))].slice(0,8);
+const norm=arr=>(Array.isArray(arr)?arr:[]).filter(x=>x&&x.name).map((x,i)=>({id:String(x.id||'i'+i+Date.now().toString(36)),name:String(x.name).slice(0,40),nick:String(x.nick||'').slice(0,30),tags:Array.isArray(x.tags)?splitTags(x.tags.join(',')):splitTags(x.tag),note:String(x.note||'').slice(0,80),map:/^https:\/\//.test(x.map||'')?String(x.map).slice(0,300):''}));
+const hash=s=>{let h=5381;for(const c of s)h=(h*33+c.codePointAt(0))|0;return String(h)};
+const DEF=norm(JSON.parse($('data').textContent).stores),DEFH=hash(JSON.stringify(DEF));
+let stores=DEF.map(s=>({...s,tags:[...s.tags]})),custom=false,defChanged=false;
+let off=ls.get(OK)||{},api=null,canWrite=true,timer=null,editing=null,lastDel=null,filter=new Set(),drawn=null,statusKey='';
+let lang=ls.get(LK)||(/^zh/i.test(navigator.language||'zh')?'zh':'en');
+const t=k=>T[lang][k];
+const title=s=>lang==='en'&&s.nick?s.nick:s.name, sub=s=>lang==='en'&&s.nick?s.name:s.nick;
+
+function setStatus(k){statusKey=k;$('status').textContent=k?t(k):''}
+function applyLang(){
+  document.documentElement.lang=lang==='zh'?'zh-Hant-TW':'en';
+  document.title=lang==='zh'?'午餐抽籤 Lunch Picker':'Lunch Picker 午餐抽籤';
+  for(const el of document.querySelectorAll('[data-i]'))if(!(el.id==='pick'&&drawn))el.textContent=t(el.dataset.i);
+  for(const el of document.querySelectorAll('[data-p]')){el.placeholder=t(el.dataset.p);el.setAttribute('aria-label',t(el.dataset.p))}
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===lang);
+  $('go').textContent=t(drawn?'again':'go');
+  $('fBtn').textContent=t(editing?'saveEdit':'add');$('formTitle').textContent=t(editing?'editT':'addT');
+  $('chips').setAttribute('aria-label',t('filter'));
+  setStatus(statusKey);showPick();render();
+}
+function allTags(){return [...new Set(stores.flatMap(s=>s.tags))]}
+function pool(){
+  let p=stores.filter(s=>!off[s.id]&&(!filter.size||s.tags.some(x=>filter.has(x))));
+  if($('avoid').checked){
+    const cut=Date.now()-DAYS*864e5,rec=(ls.get(RK)||[]).filter(r=>r.t>cut).map(r=>r.id);
+    const q=p.filter(s=>!rec.includes(s.id));
+    if(q.length)p=q;
+  }
+  return p;
+}
+function showPick(){
+  if(!drawn)return;
+  const s=stores.find(x=>x.id===drawn);if(!s)return;
+  $('pick').textContent=title(s);
+  $('pickSub').textContent=[sub(s),s.tags.join('・'),s.note].filter(Boolean).join('　')||t('chosen');
+  const m=$('pickMap');m.hidden=!s.map;if(s.map){m.href=s.map;m.textContent=t('map')+' ↗'}
+}
+function render(){
+  const tg=allTags();
+  for(const f of [...filter])if(!tg.includes(f))filter.delete(f);
+  $('chips').innerHTML=[t('all'),...tg].map((x,i)=>`<button type="button" class="chip" data-t="${i?esc(x):''}" aria-pressed="${i?filter.has(x):!filter.size}">${esc(x)}</button>`).join('');
+  const adm=$('admin').open;
+  $('list').innerHTML=stores.map(s=>`<li class="${off[s.id]?'off':''}" data-id="${esc(s.id)}">
+<input type="checkbox" ${off[s.id]?'':'checked'} aria-label="${esc(t('include')+title(s))}" data-a="on">
+<div><div><span class="nm">${esc(title(s))}</span>${sub(s)?`<span class="nk">${esc(sub(s))}</span>`:''}</div><div class="meta">${s.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${esc(s.note)}</div></div>
+<div class="acts">${s.map?`<a href="${esc(s.map)}" target="_blank" rel="noopener">${t('map')} ↗</a>`:''}${adm?`<button type="button" data-a="edit" aria-label="${esc(t('editL')+s.name)}">${t('edit')}</button><button type="button" data-a="del" aria-label="${esc(t('delL')+s.name)}">${t('del')}</button>`:''}</div></li>`).join('')||`<li><div></div><div class="meta">${t('empty')}</div><div></div></li>`;
+  $('bCustom').hidden=!custom;
+  if(custom){$('bText').textContent=t(defChanged?'customNew':'custom');$('reset').textContent=t(defChanged?'useNew':'reset')}
+  $('admHint').textContent=t(api&&canWrite?'admCloud':'admLocal');
+  $('io').value=JSON.stringify(stores,null,1);
+  const n=pool().length;
+  if(!$('go').dataset.busy){$('go').disabled=!n;if(!n)$('pickSub').textContent=t('none');else if(!drawn)$('pickSub').textContent=''}
+}
+function buildHTML(list){
+  const json=JSON.stringify({stores:list,sample:false}).replace(/</g,'\\u003c');
+  return TEMPLATE.replace(/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+}
+function saveLocal(){custom=true;defChanged=false;ls.set(LS,{stores,base:DEFH});setStatus('sLocalSaved')}
+function commit(){
+  render();
+  if(api&&canWrite){setStatus('sSaving');clearTimeout(timer);timer=setTimeout(publish,1800)}
+  else saveLocal(),render();
+}
+async function publish(){
+  try{await api.publish(buildHTML(stores));setStatus('sSaved')}
+  catch(e){const c=String(e&&(e.code||e.message||e));
+    if(/not_granted|not_writer/.test(c)){canWrite=false;saveLocal();setStatus('sRO')}
+    else if(/conflict/.test(c))setStatus('sConf');else{saveLocal();setStatus('sFail')}
+    render()}
+}
+function loadLocal(){
+  const c=ls.get(LS);
+  if(c&&Array.isArray(c.stores)){stores=norm(c.stores);custom=true;defChanged=c.base!==DEFH}
+  render();
+}
+function stopEdit(){editing=null;$('add').reset();$('fBtn').textContent=t('add');$('formTitle').textContent=t('addT');$('fCancel').hidden=true}
+
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;ls.set(LK,lang);applyLang()});
+$('admin').addEventListener('toggle',render);
+$('add').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('fName').value.trim();if(!name)return;
+  const m=$('fMap').value.trim();
+  const d={name,nick:$('fNick').value.trim(),tags:splitTags($('fTags').value),note:$('fNote').value.trim(),map:/^https:\/\//.test(m)?m:''};
+  const cur=editing&&stores.find(s=>s.id===editing);
+  if(cur)Object.assign(cur,d);else stores.push({id:'s'+Date.now().toString(36),...d});
+  stopEdit();$('fName').focus();commit();
+});
+$('fCancel').addEventListener('click',stopEdit);
+$('list').addEventListener('click',e=>{
+  const li=e.target.closest('li[data-id]');if(!li)return;
+  const s=stores.find(x=>x.id===li.dataset.id),a=e.target.dataset.a;
+  if(a==='on'){if(e.target.checked)delete off[s.id];else off[s.id]=true;ls.set(OK,off);render()}
+  else if(a==='edit'){editing=s.id;$('fName').value=s.name;$('fNick').value=s.nick;$('fTags').value=s.tags.join(', ');$('fNote').value=s.note;$('fMap').value=s.map;$('fBtn').textContent=t('saveEdit');$('formTitle').textContent=t('editT');$('fCancel').hidden=false;$('fName').focus()}
+  else if(a==='del'){const i=stores.indexOf(s);lastDel={s,i};stores.splice(i,1);$('undo').hidden=false;commit()}
+});
+$('undo').addEventListener('click',()=>{if(lastDel){stores.splice(lastDel.i,0,lastDel.s);lastDel=null;$('undo').hidden=true;commit()}});
+$('reset').addEventListener('click',()=>{stores=DEF.map(s=>({...s,tags:[...s.tags]}));custom=false;defChanged=false;ls.del(LS);setStatus('');render()});
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;const x=b.dataset.t;
+  if(!x)filter.clear();else filter.has(x)?filter.delete(x):filter.add(x);
+  render();
+});
+$('avoid').addEventListener('change',render);
+$('go').addEventListener('click',()=>{
+  const p=pool();if(!p.length)return;
+  const win=p[Math.floor(Math.random()*p.length)],el=$('pick'),go=$('go');
+  go.disabled=true;go.dataset.busy=1;el.classList.add('spin');$('pickSub').textContent='';$('pickMap').hidden=true;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let k=0;const steps=reduce?1:18;
+  const tick=()=>{
+    if(++k<steps){el.textContent=title(p[Math.floor(Math.random()*p.length)]);setTimeout(tick,40+k*k*1.2);return}
+    drawn=win.id;el.classList.remove('spin');showPick();
+    const rec=(ls.get(RK)||[]).filter(r=>r.t>Date.now()-7*864e5);rec.push({id:win.id,t:Date.now()});ls.set(RK,rec);
+    delete go.dataset.busy;go.textContent=t('again');go.disabled=false;
+  };
+  tick();
+});
+const flash=(b,ok)=>{const o=b.textContent;b.textContent=t('copied');setTimeout(()=>b.textContent=o,1500)};
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('io').value);flash(e.target)}catch(x){$('io').select()}});
+$('copyHtml').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(buildHTML(stores));flash(e.target)}catch(x){$('io').value=buildHTML(stores);$('io').select()}});
+$('dl').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildHTML(stores)],{type:'text/html'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+$('imp').addEventListener('click',()=>{
+  try{const arr=JSON.parse($('io').value);if(!Array.isArray(arr))throw 0;stores=norm(arr);commit()}
+  catch(e){setStatus('sBad')}
+});
+
+applyLang();
+if(window.claude&&claude.use){
+  claude.use('artifact').then(a=>{api=a;if(!a)loadLocal();else{setStatus('sCloud');render()}});
+}else{$('dl').hidden=false;loadLocal()}
+}
+</script>
+</body>
+</html>
