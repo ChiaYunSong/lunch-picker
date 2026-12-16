@@ -19,7 +19,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script id="data" type="application/json">{"stores":[{"id":"s1","name":"鳳城燒臘粵菜","nick":"Prof. shop","tags":["燒臘 BBQ","便當 Bento","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/1EEjB7USCZEm9jLN7","area":"溫州街 Wenzhou St."},{"id":"s2","name":"八方雲集 大安辛亥店","nick":"BaFung","tags":["鍋貼水餃 Dumplings","麵食 Noodles","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/ouH5PiirGGBreQEh7","area":"118巷 Lane 118"},{"id":"s3","name":"I’m Pasta 和平店","nick":"","tags":["義大利麵 Pasta","西式 Western"],"note":"","map":"https://maps.app.goo.gl/euWPaprdcct3fsyDA","area":"118巷 Lane 118"},{"id":"s4","name":"燉飯便當","nick":"new shop","tags":["便當 Bento","中式 Chinese"],"note":"Google 地圖上找不到 Not on Google Maps","map":"","area":"118巷 Lane 118"},{"id":"s5","name":"台大活大","nick":"Cafeteria","tags":["美食街 Food court"],"note":"","map":"https://maps.app.goo.gl/zgz474DAuHj3mceQ9","area":""},{"id":"s6","name":"四面八方","nick":"Four Directions","tags":["鍋貼水餃 Dumplings","麵食 Noodles","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/Sd69LdUKcPugaQjS9","area":"118巷 Lane 118"},{"id":"s7","name":"糊塗麵","nick":"Thick Soup Noodles","tags":["麵食 Noodles","鍋貼水餃 Dumplings","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/DwDd2Qm9XUkX1JpP6","area":"師大 NTNU"},{"id":"s8","name":"星藏室 咖啡簡餐","nick":"Hidden Star Cafe","tags":["簡餐 Set meal","咖啡 Cafe"],"note":"","map":"https://maps.app.goo.gl/ohaJefH9xpSML4Tv6","area":"118巷 Lane 118"}],"sample":false}</script>
+<script id="data" type="application/json">{"stores":[{"id":"s1","name":"鳳城燒臘粵菜","nick":"Prof. shop","tags":["燒臘 BBQ","便當 Bento","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/1EEjB7USCZEm9jLN7","area":"溫州街 Wenzhou St.","walk":7},{"id":"s2","name":"八方雲集 大安辛亥店","nick":"BaFung","tags":["鍋貼水餃 Dumplings","麵食 Noodles","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/ouH5PiirGGBreQEh7","area":"118巷 Lane 118","walk":13},{"id":"s3","name":"I’m Pasta 和平店","nick":"","tags":["義大利麵 Pasta","西式 Western"],"note":"","map":"https://maps.app.goo.gl/euWPaprdcct3fsyDA","area":"118巷 Lane 118","walk":16},{"id":"s4","name":"燉飯便當","nick":"new shop","tags":["便當 Bento","中式 Chinese"],"note":"Google 地圖上找不到 Not on Google Maps","map":"","area":"118巷 Lane 118","walk":16},{"id":"s5","name":"台大活大","nick":"Cafeteria","tags":["美食街 Food court"],"note":"","map":"https://maps.app.goo.gl/zgz474DAuHj3mceQ9","area":"","walk":18},{"id":"s6","name":"四面八方","nick":"Four Directions","tags":["鍋貼水餃 Dumplings","麵食 Noodles","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/Sd69LdUKcPugaQjS9","area":"118巷 Lane 118","walk":16},{"id":"s7","name":"糊塗麵","nick":"Thick Soup Noodles","tags":["麵食 Noodles","鍋貼水餃 Dumplings","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/DwDd2Qm9XUkX1JpP6","area":"師大 NTNU","walk":9},{"id":"s8","name":"星藏室 咖啡簡餐","nick":"Hidden Star Cafe","tags":["簡餐 Set meal","咖啡 Cafe"],"note":"","map":"https://maps.app.goo.gl/ohaJefH9xpSML4Tv6","area":"118巷 Lane 118","walk":16}],"sample":false}</script>
 </head>
 <body>
 
@@ -81,6 +81,7 @@ h2{font-size:24px;margin:0 0 4px}
 #list .nk{font-weight:500;color:var(--mute);margin-left:6px;font-size:15px}
 #list .meta{color:var(--mute);font-size:14px}
 .tag{display:inline-block;background:var(--yel);color:#2a1a12;border-radius:6px;padding:0 8px;font-size:13px;font-weight:700;margin:2px 6px 2px 0}
+.wk{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:0 7px;font-size:13px;font-weight:700;margin:2px 6px 2px 0;color:var(--ink)}
 .area{display:inline-block;background:#1d4e9e;color:#fff;border-radius:6px;padding:0 8px;font-size:13px;font-weight:700;margin:2px 6px 2px 0}
 #list input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
 .acts{display:flex;gap:6px;align-items:center}
@@ -95,6 +96,7 @@ h2{font-size:24px;margin:0 0 4px}
 <p class="hint" data-i="hint">取消勾選＝我這次不抽這家，只影響你自己，不會改到別人的清單。</p>
 <div class="banner" id="bCustom" hidden><span id="bText"></span><button class="ghost" id="reset" type="button"></button></div>
 <ul id="list"></ul>
+<p class="hint" data-i="walkNote" style="margin-top:10px">步行時間是 Google 地圖從台大凝態中心出發的估計。</p>
 <span id="status"></span>
 
 <style>
@@ -116,6 +118,7 @@ textarea{width:100%;min-height:110px;margin-top:6px;border:1px solid var(--line)
 <input id="fName" required maxlength="40" data-p="pName" placeholder="店名">
 <input id="fNick" maxlength="30" data-p="pNick" placeholder="綽號／英文名（選填）">
 <input id="fArea" maxlength="24" list="areaList" data-p="pArea" placeholder="方向（例：118巷 Lane 118）">
+<input id="fWalk" type="number" min="1" max="99" inputmode="numeric" data-p="pWalk" placeholder="步行分鐘（選填）">
 <input id="fNote" maxlength="80" data-p="pNote" placeholder="備註（選填）">
 <input class="w" id="fTags" maxlength="120" data-p="pTags" placeholder="種類標籤，用逗號分開（例：麵食, 中式）">
 <input class="w" id="fMap" maxlength="300" type="url" data-p="pMap" placeholder="Google 地圖連結（選填）">
@@ -135,20 +138,21 @@ textarea{width:100%;min-height:110px;margin-top:6px;border:1px solid var(--line)
 {
 const TEMPLATE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const T={
-zh:{h1:'今天中午吃什麼？',lead:'從大家常去的店裡抽一家，不用再想了。',press:'按下抽籤',go:'抽！',again:'再抽一次',avoid:'避開兩天內吃過的',all:'全部',dir:'方向',kind:'種類',filter:'種類篩選（可複選）',filterA:'方向篩選（可複選）',pArea:'方向（例：118巷 Lane 118）',list:'店家清單',hint:'取消勾選＝我這次不抽這家，只影響你自己，不會改到別人的清單。',map:'地圖',adm:'管理清單（給負責維護的人）',admCloud:'這裡的修改會直接同步給所有打開這個網頁的人。',admLocal:'這裡的修改先存在你這台裝置。要讓大家都看到，請用下方「更新給所有人」。',addT:'新增店家',editT:'修改店家',pName:'店名',pNick:'綽號／英文名（選填）',pTags:'種類標籤，用逗號分開（例：麵食, 中式）',pNote:'備註（選填）',pMap:'Google 地圖連結（選填）',add:'新增',saveEdit:'儲存修改',cancel:'取消修改',undo:'復原刪除',expT:'更新給所有人（GitHub）',expHint:'改好之後，把新版 index.html 覆蓋到 GitHub 上，大家重新整理就會看到新清單。',copyHtml:'複製新版 index.html',dl:'下載 index.html',bk:'備份／匯入',copy:'複製',copied:'已複製',imp:'匯入',empty:'清單是空的，請到下方「管理清單」新增店家。',none:'目前沒有可抽的店家',chosen:'就決定是你了',include:'納入抽籤：',edit:'改',del:'刪',editL:'修改 ',delL:'刪除 ',custom:'你正在使用這台裝置上修改過的清單。',customNew:'預設清單已經更新，你目前用的是自己修改過的版本。',reset:'恢復預設清單',useNew:'改用新的預設清單',sCloud:'已連上雲端，管理清單的修改會同步給所有人',sSaving:'儲存中…',sSaved:'已儲存，所有人都會看到',sLocalSaved:'已存在這台裝置',sRO:'你只有檢視權限，修改只存在這台裝置',sConf:'清單在別處被更新，已載入最新版本',sFail:'雲端儲存失敗，已先存在這台裝置',sBad:'匯入格式不對，請貼上「備份」裡的那種文字'},
-en:{h1:'What’s for lunch?',lead:'Draw one of the group’s usual places and stop deciding.',press:'Press to draw',go:'Draw!',again:'Draw again',avoid:'Skip places I ate at in the last 2 days',all:'All',dir:'Area',kind:'Food',filter:'Filter by food type (pick several)',filterA:'Filter by area (pick several)',pArea:'Area (e.g. 118巷 Lane 118)',list:'Places',hint:'Untick a place to leave it out of your draws. It only affects you, not anyone else’s list.',map:'Map',adm:'Manage list (for whoever maintains it)',admCloud:'Changes here sync to everyone who opens this page.',admLocal:'Changes here are saved on this device first. To update everyone, use “Update for everyone” below.',addT:'Add a place',editT:'Edit place',pName:'Name',pNick:'Nickname / English name (optional)',pTags:'Food tags, comma separated (e.g. noodles, Chinese)',pNote:'Note (optional)',pMap:'Google Maps link (optional)',add:'Add',saveEdit:'Save',cancel:'Cancel edit',undo:'Undo delete',expT:'Update for everyone (GitHub)',expHint:'When you’re done, replace index.html on GitHub with the new one. Everyone sees the new list after a refresh.',copyHtml:'Copy new index.html',dl:'Download index.html',bk:'Backup / import',copy:'Copy',copied:'Copied',imp:'Import',empty:'The list is empty. Add places under “Manage list” below.',none:'Nothing to draw from right now',chosen:'This is the one',include:'Include in draw: ',edit:'Edit',del:'Del',editL:'Edit ',delL:'Delete ',custom:'You’re using a list you edited on this device.',customNew:'The default list has been updated; you’re still on your edited copy.',reset:'Restore default list',useNew:'Switch to new default',sCloud:'Connected: list changes sync to everyone',sSaving:'Saving…',sSaved:'Saved for everyone',sLocalSaved:'Saved on this device',sRO:'View-only access: changes stay on this device',sConf:'The list was updated elsewhere; loaded the latest version',sFail:'Cloud save failed; saved on this device for now',sBad:'That format isn’t right. Paste text like the one in Backup.'}};
+zh:{h1:'今天中午吃什麼？',lead:'從大家常去的店裡抽一家，不用再想了。',press:'按下抽籤',go:'抽！',again:'再抽一次',avoid:'避開兩天內吃過的',all:'全部',dir:'方向',kind:'種類',filter:'種類篩選（可複選）',filterA:'方向篩選（可複選）',pArea:'方向（例：118巷 Lane 118）',pWalk:'步行分鐘（選填）',walk:'步行 # 分鐘',walkNote:'步行時間是 Google 地圖從台大凝態中心出發的估計。',list:'店家清單',hint:'取消勾選＝我這次不抽這家，只影響你自己，不會改到別人的清單。',map:'地圖',adm:'管理清單（給負責維護的人）',admCloud:'這裡的修改會直接同步給所有打開這個網頁的人。',admLocal:'這裡的修改先存在你這台裝置。要讓大家都看到，請用下方「更新給所有人」。',addT:'新增店家',editT:'修改店家',pName:'店名',pNick:'綽號／英文名（選填）',pTags:'種類標籤，用逗號分開（例：麵食, 中式）',pNote:'備註（選填）',pMap:'Google 地圖連結（選填）',add:'新增',saveEdit:'儲存修改',cancel:'取消修改',undo:'復原刪除',expT:'更新給所有人（GitHub）',expHint:'改好之後，把新版 index.html 覆蓋到 GitHub 上，大家重新整理就會看到新清單。',copyHtml:'複製新版 index.html',dl:'下載 index.html',bk:'備份／匯入',copy:'複製',copied:'已複製',imp:'匯入',empty:'清單是空的，請到下方「管理清單」新增店家。',none:'目前沒有可抽的店家',chosen:'就決定是你了',include:'納入抽籤：',edit:'改',del:'刪',editL:'修改 ',delL:'刪除 ',custom:'你正在使用這台裝置上修改過的清單。',customNew:'預設清單已經更新，你目前用的是自己修改過的版本。',reset:'恢復預設清單',useNew:'改用新的預設清單',sCloud:'已連上雲端，管理清單的修改會同步給所有人',sSaving:'儲存中…',sSaved:'已儲存，所有人都會看到',sLocalSaved:'已存在這台裝置',sRO:'你只有檢視權限，修改只存在這台裝置',sConf:'清單在別處被更新，已載入最新版本',sFail:'雲端儲存失敗，已先存在這台裝置',sBad:'匯入格式不對，請貼上「備份」裡的那種文字'},
+en:{h1:'What’s for lunch?',lead:'Draw one of the group’s usual places and stop deciding.',press:'Press to draw',go:'Draw!',again:'Draw again',avoid:'Skip places I ate at in the last 2 days',all:'All',dir:'Area',kind:'Food',filter:'Filter by food type (pick several)',filterA:'Filter by area (pick several)',pArea:'Area (e.g. 118巷 Lane 118)',pWalk:'Walking minutes (optional)',walk:'# min walk',walkNote:'Walking times are Google Maps estimates from NTU CCMS.',list:'Places',hint:'Untick a place to leave it out of your draws. It only affects you, not anyone else’s list.',map:'Map',adm:'Manage list (for whoever maintains it)',admCloud:'Changes here sync to everyone who opens this page.',admLocal:'Changes here are saved on this device first. To update everyone, use “Update for everyone” below.',addT:'Add a place',editT:'Edit place',pName:'Name',pNick:'Nickname / English name (optional)',pTags:'Food tags, comma separated (e.g. noodles, Chinese)',pNote:'Note (optional)',pMap:'Google Maps link (optional)',add:'Add',saveEdit:'Save',cancel:'Cancel edit',undo:'Undo delete',expT:'Update for everyone (GitHub)',expHint:'When you’re done, replace index.html on GitHub with the new one. Everyone sees the new list after a refresh.',copyHtml:'Copy new index.html',dl:'Download index.html',bk:'Backup / import',copy:'Copy',copied:'Copied',imp:'Import',empty:'The list is empty. Add places under “Manage list” below.',none:'Nothing to draw from right now',chosen:'This is the one',include:'Include in draw: ',edit:'Edit',del:'Del',editL:'Edit ',delL:'Delete ',custom:'You’re using a list you edited on this device.',customNew:'The default list has been updated; you’re still on your edited copy.',reset:'Restore default list',useNew:'Switch to new default',sCloud:'Connected: list changes sync to everyone',sSaving:'Saving…',sSaved:'Saved for everyone',sLocalSaved:'Saved on this device',sRO:'View-only access: changes stay on this device',sConf:'The list was updated elsewhere; loaded the latest version',sFail:'Cloud save failed; saved on this device for now',sBad:'That format isn’t right. Paste text like the one in Backup.'}};
 const $=s=>document.getElementById(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='lunchPicker.custom',OK='lunchPicker.off',RK='lunchPicker.recent',LK='lunchPicker.lang',DAYS=2;
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const splitTags=v=>[...new Set(String(v||'').split(/[,，、;；]/).map(x=>x.trim().slice(0,24)).filter(Boolean))].slice(0,8);
-const norm=arr=>(Array.isArray(arr)?arr:[]).filter(x=>x&&x.name).map((x,i)=>({id:String(x.id||'i'+i+Date.now().toString(36)),name:String(x.name).slice(0,40),nick:String(x.nick||'').slice(0,30),tags:Array.isArray(x.tags)?splitTags(x.tags.join(',')):splitTags(x.tag),area:String(x.area||'').trim().slice(0,24),note:String(x.note||'').slice(0,80),map:/^https:\/\//.test(x.map||'')?String(x.map).slice(0,300):''}));
+const norm=arr=>(Array.isArray(arr)?arr:[]).filter(x=>x&&x.name).map((x,i)=>({id:String(x.id||'i'+i+Date.now().toString(36)),name:String(x.name).slice(0,40),nick:String(x.nick||'').slice(0,30),tags:Array.isArray(x.tags)?splitTags(x.tags.join(',')):splitTags(x.tag),area:String(x.area||'').trim().slice(0,24),walk:(+x.walk>0&&+x.walk<100)?Math.round(+x.walk):null,note:String(x.note||'').slice(0,80),map:/^https:\/\//.test(x.map||'')?String(x.map).slice(0,300):''}));
 const hash=s=>{let h=5381;for(const c of s)h=(h*33+c.codePointAt(0))|0;return String(h)};
 const DEF=norm(JSON.parse($('data').textContent).stores),DEFH=hash(JSON.stringify(DEF));
 let stores=DEF.map(s=>({...s,tags:[...s.tags]})),custom=false,defChanged=false;
 let off=ls.get(OK)||{},api=null,canWrite=true,timer=null,editing=null,lastDel=null,filter=new Set(),areaF=new Set(),drawn=null,statusKey='';
 let lang=ls.get(LK)||(/^zh/i.test(navigator.language||'zh')?'zh':'en');
 const t=k=>T[lang][k];
+const wtxt=s=>s.walk?t('walk').replace('#',s.walk):'';
 const title=s=>lang==='en'&&s.nick?s.nick:s.name, sub=s=>lang==='en'&&s.nick?s.name:s.nick;
 
 function setStatus(k){statusKey=k;$('status').textContent=k?t(k):''}
@@ -178,7 +182,7 @@ function showPick(){
   if(!drawn)return;
   const s=stores.find(x=>x.id===drawn);if(!s)return;
   $('pick').textContent=title(s);
-  $('pickSub').textContent=[sub(s),s.area,s.tags.join('・'),s.note].filter(Boolean).join('　')||t('chosen');
+  $('pickSub').textContent=[sub(s),wtxt(s),s.area,s.tags.join('・'),s.note].filter(Boolean).join('　')||t('chosen');
   const m=$('pickMap');m.hidden=!s.map;if(s.map){m.href=s.map;m.textContent=t('map')+' ↗'}
 }
 function render(){
@@ -192,7 +196,7 @@ function render(){
   const adm=$('admin').open;
   $('list').innerHTML=stores.map(s=>`<li class="${off[s.id]?'off':''}" data-id="${esc(s.id)}">
 <input type="checkbox" ${off[s.id]?'':'checked'} aria-label="${esc(t('include')+title(s))}" data-a="on">
-<div><div><span class="nm">${esc(title(s))}</span>${sub(s)?`<span class="nk">${esc(sub(s))}</span>`:''}</div><div class="meta">${s.area?`<span class="area">${esc(s.area)}</span>`:''}${s.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${esc(s.note)}</div></div>
+<div><div><span class="nm">${esc(title(s))}</span>${sub(s)?`<span class="nk">${esc(sub(s))}</span>`:''}</div><div class="meta">${s.walk?`<span class="wk">${esc(wtxt(s))}</span>`:''}${s.area?`<span class="area">${esc(s.area)}</span>`:''}${s.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${esc(s.note)}</div></div>
 <div class="acts">${s.map?`<a href="${esc(s.map)}" target="_blank" rel="noopener">${t('map')} ↗</a>`:''}${adm?`<button type="button" data-a="edit" aria-label="${esc(t('editL')+s.name)}">${t('edit')}</button><button type="button" data-a="del" aria-label="${esc(t('delL')+s.name)}">${t('del')}</button>`:''}</div></li>`).join('')||`<li><div></div><div class="meta">${t('empty')}</div><div></div></li>`;
   $('bCustom').hidden=!custom;
   if(custom){$('bText').textContent=t(defChanged?'customNew':'custom');$('reset').textContent=t(defChanged?'useNew':'reset')}
@@ -231,7 +235,7 @@ $('add').addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('fName').value.trim();if(!name)return;
   const m=$('fMap').value.trim();
-  const d={name,nick:$('fNick').value.trim(),area:$('fArea').value.trim().slice(0,24),tags:splitTags($('fTags').value),note:$('fNote').value.trim(),map:/^https:\/\//.test(m)?m:''};
+  const d={name,nick:$('fNick').value.trim(),area:$('fArea').value.trim().slice(0,24),walk:(+$('fWalk').value>0&&+$('fWalk').value<100)?Math.round(+$('fWalk').value):null,tags:splitTags($('fTags').value),note:$('fNote').value.trim(),map:/^https:\/\//.test(m)?m:''};
   const cur=editing&&stores.find(s=>s.id===editing);
   if(cur)Object.assign(cur,d);else stores.push({id:'s'+Date.now().toString(36),...d});
   stopEdit();$('fName').focus();commit();
@@ -241,7 +245,7 @@ $('list').addEventListener('click',e=>{
   const li=e.target.closest('li[data-id]');if(!li)return;
   const s=stores.find(x=>x.id===li.dataset.id),a=e.target.dataset.a;
   if(a==='on'){if(e.target.checked)delete off[s.id];else off[s.id]=true;ls.set(OK,off);render()}
-  else if(a==='edit'){editing=s.id;$('fName').value=s.name;$('fNick').value=s.nick;$('fTags').value=s.tags.join(', ');$('fArea').value=s.area;$('fNote').value=s.note;$('fMap').value=s.map;$('fBtn').textContent=t('saveEdit');$('formTitle').textContent=t('editT');$('fCancel').hidden=false;$('fName').focus()}
+  else if(a==='edit'){editing=s.id;$('fName').value=s.name;$('fNick').value=s.nick;$('fTags').value=s.tags.join(', ');$('fArea').value=s.area;$('fWalk').value=s.walk||'';$('fNote').value=s.note;$('fMap').value=s.map;$('fBtn').textContent=t('saveEdit');$('formTitle').textContent=t('editT');$('fCancel').hidden=false;$('fName').focus()}
   else if(a==='del'){const i=stores.indexOf(s);lastDel={s,i};stores.splice(i,1);$('undo').hidden=false;commit()}
 });
 $('undo').addEventListener('click',()=>{if(lastDel){stores.splice(lastDel.i,0,lastDel.s);lastDel=null;$('undo').hidden=true;commit()}});
