@@ -2,105 +2,119 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>午餐抽籤 Lunch Picker</title>
-<meta name="claude:search" content="中英雙語的午餐抽籤小工具（Lunch Picker），給同一個團體共用：大家打開都有同一份預設店家清單，按一下隨機抽出今天吃什麼。可依出發方向和多個食物種類標籤篩選、自己暫時排除某家店、避開兩天內吃過的店，維護者可在管理區修改清單並匯出新版網頁。紅黃配色的大型抽籤機畫面，類似轉盤或籤筒。">
+<meta name="claude:search" content="中英雙語的午餐抽籤小工具（Lunch Picker），給同一個團體在手機上共用：大家打開都有同一份預設店家清單，按底部大按鈕隨機抽出今天吃什麼，抽中後可直接開步行導航。可依出發方向和食物種類篩選、自己暫時排除某家店、避開兩天內吃過的店，店家依步行時間排序，維護者可在管理區修改清單並匯出新版網頁。紅黃配色，類似籤筒或轉盤。">
+<meta name="theme-color" content="#d9361f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="午餐抽籤">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff6e5,#1d1410);--ink:light-dark(#2a1a12,#fbeee0);--red:light-dark(#d9361f,#e8492f);--yel:#ffc533;--card:light-dark(#ffffff,#2b1e18);--line:light-dark(#efdcc2,#47342a);--mute:light-dark(#7a6252,#c4ab98)}
+:root{color-scheme:light dark;--bg:light-dark(#fff6e5,#1d1410);--ink:light-dark(#2a1a12,#fbeee0);--red:light-dark(#d9361f,#e8492f);--yel:#ffc533;--blue:#1d4e9e;--card:light-dark(#ffffff,#2b1e18);--line:light-dark(#efdcc2,#47342a);--mute:light-dark(#7a6252,#c4ab98)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans","Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer;min-height:44px;border-radius:12px;border:0}
+a{color:inherit}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script id="data" type="application/json">{"stores":[{"id":"s1","name":"鳳城燒臘粵菜","nick":"Prof. shop","tags":["燒臘 BBQ","便當 Bento","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/1EEjB7USCZEm9jLN7","area":"溫州街 Wenzhou St.","walk":7},{"id":"s2","name":"八方雲集 大安辛亥店","nick":"BaFung","tags":["鍋貼水餃 Dumplings","麵食 Noodles","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/ouH5PiirGGBreQEh7","area":"118巷 Lane 118","walk":13},{"id":"s3","name":"I’m Pasta 和平店","nick":"","tags":["義大利麵 Pasta","西式 Western"],"note":"","map":"https://maps.app.goo.gl/euWPaprdcct3fsyDA","area":"118巷 Lane 118","walk":16},{"id":"s4","name":"燉飯便當","nick":"new shop","tags":["便當 Bento","中式 Chinese"],"note":"Google 地圖上找不到 Not on Google Maps","map":"","area":"118巷 Lane 118","walk":16},{"id":"s5","name":"台大活大","nick":"Cafeteria","tags":["美食街 Food court"],"note":"","map":"https://maps.app.goo.gl/zgz474DAuHj3mceQ9","area":"","walk":18},{"id":"s6","name":"四面八方","nick":"Four Directions","tags":["鍋貼水餃 Dumplings","麵食 Noodles","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/Sd69LdUKcPugaQjS9","area":"118巷 Lane 118","walk":16},{"id":"s7","name":"糊塗麵","nick":"Thick Soup Noodles","tags":["麵食 Noodles","鍋貼水餃 Dumplings","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/DwDd2Qm9XUkX1JpP6","area":"師大 NTNU","walk":9},{"id":"s8","name":"星藏室 咖啡簡餐","nick":"Hidden Star Cafe","tags":["簡餐 Set meal","咖啡 Cafe"],"note":"","map":"https://maps.app.goo.gl/ohaJefH9xpSML4Tv6","area":"118巷 Lane 118","walk":16}],"sample":false}</script>
+<script id="data" type="application/json">{"stores":[{"id":"s1","name":"鳳城燒臘粵菜","nick":"Prof. shop","tags":["燒臘 BBQ","便當 Bento","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/1EEjB7USCZEm9jLN7","area":"溫州街 Wenzhou St.","walk":7,"ll":"25.0202791,121.5338184"},{"id":"s2","name":"八方雲集 大安辛亥店","nick":"BaFung","tags":["鍋貼水餃 Dumplings","麵食 Noodles","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/ouH5PiirGGBreQEh7","area":"118巷 Lane 118","walk":13,"ll":"25.0217584,121.5407113"},{"id":"s3","name":"I’m Pasta 和平店","nick":"","tags":["義大利麵 Pasta","西式 Western"],"note":"","map":"https://maps.app.goo.gl/euWPaprdcct3fsyDA","area":"118巷 Lane 118","walk":16,"ll":"25.0224973,121.542779"},{"id":"s4","name":"燉飯便當","nick":"new shop","tags":["便當 Bento","中式 Chinese"],"note":"Google 地圖上找不到 Not on Google Maps","map":"","area":"118巷 Lane 118","walk":16,"ll":"25.0224973,121.542779"},{"id":"s5","name":"台大活大","nick":"Cafeteria","tags":["美食街 Food court"],"note":"","map":"https://maps.app.goo.gl/zgz474DAuHj3mceQ9","area":"","walk":18,"ll":"25.0177593,121.5400932"},{"id":"s6","name":"四面八方","nick":"Four Directions","tags":["鍋貼水餃 Dumplings","麵食 Noodles","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/Sd69LdUKcPugaQjS9","area":"118巷 Lane 118","walk":16,"ll":"25.0226164,121.5426419"},{"id":"s7","name":"糊塗麵","nick":"Thick Soup Noodles","tags":["麵食 Noodles","鍋貼水餃 Dumplings","中式 Chinese"],"note":"","map":"https://maps.app.goo.gl/DwDd2Qm9XUkX1JpP6","area":"師大 NTNU","walk":9,"ll":"25.0237408,121.5315162"},{"id":"s8","name":"星藏室 咖啡簡餐","nick":"Hidden Star Cafe","tags":["簡餐 Set meal","咖啡 Cafe"],"note":"","map":"https://maps.app.goo.gl/ohaJefH9xpSML4Tv6","area":"118巷 Lane 118","walk":16,"ll":"25.0228896,121.54276"}],"sample":false}</script>
 </head>
 <body>
 
 <style>
-.hero{background:var(--red);color:#fff;padding:20px 0 36px}
-.top{display:flex;justify-content:flex-end;margin-bottom:8px}
-.lang{display:flex;background:rgba(0,0,0,.2);border-radius:99px;padding:3px}
-.lang button{min-height:38px;padding:0 14px;border-radius:99px;background:transparent;color:#fff;font-weight:700;font-size:14px}
+.hero{background:var(--red);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero h1{font-size:clamp(26px,7vw,40px);line-height:1.1;margin:0;font-weight:900}
+.lang{display:flex;flex:none;background:rgba(0,0,0,.2);border-radius:99px;padding:3px}
+.lang button{min-height:36px;padding:0 12px;border-radius:99px;background:transparent;color:#fff;font-weight:700;font-size:14px}
 .lang button[aria-pressed=true]{background:#fff;color:var(--red)}
-.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px;font-weight:900}
-.hero p{margin:0;opacity:.9}
-.machine{margin-top:22px;background:#9e2412;border-radius:24px;padding:18px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
-.screen{background:var(--yel);color:#2a1a12;border-radius:16px;min-height:200px;display:grid;place-items:center;text-align:center;padding:20px;overflow:hidden}
-#pick{font-size:clamp(36px,9vw,72px);font-weight:900;line-height:1.1;margin:0;word-break:keep-all;overflow-wrap:anywhere}
-#pick.spin{filter:blur(1px);opacity:.75}
-#pickSub{margin:8px 0 0;font-weight:500;min-height:1.5em}
-#pickMap{display:inline-block;margin-top:8px;color:#2a1a12;font-weight:700}
-.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-#go{background:#fff;color:var(--red);font-weight:900;font-size:22px;padding:10px 34px;box-shadow:0 5px 0 #6e180b}
-#go:active{transform:translateY(3px);box-shadow:0 2px 0 #6e180b}
-#go:disabled{opacity:.6}
-.ctrl label{display:flex;gap:8px;align-items:center;color:#fff;min-height:44px}
-.ctrl input[type=checkbox]{width:20px;height:20px;accent-color:var(--yel)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{background:rgba(255,255,255,.15);color:#fff;padding:6px 14px;border-radius:99px;font-weight:500}
+.res{margin-top:14px;background:var(--yel);color:#2a1a12;border-radius:20px;padding:16px 18px;text-align:center;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12);transition:min-height .25s}
+.res.idle{min-height:84px;display:grid;place-items:center;font-weight:700;font-size:17px}
+#pick{font-size:clamp(32px,10vw,56px);font-weight:900;line-height:1.1;margin:4px 0 2px;word-break:keep-all;overflow-wrap:anywhere}
+#pick.spin{filter:blur(1px);opacity:.7}
+#pickNick{margin:0;font-weight:500;opacity:.8}
+#pickMeta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 0}
+#pickNote{margin:6px 0 0;font-size:14px;opacity:.85}
+.acts2{display:grid;margin-top:14px}
+.acts2 a,.acts2 button{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px}
+#goMap{background:#2a1a12;color:#fff}
+.fbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+#fBtn2{background:rgba(0,0,0,.22);color:#fff;font-weight:700;padding:0 16px;border-radius:99px}
+#fBtn2[aria-expanded=true]{background:#fff;color:var(--red)}
+#poolN{font-size:14px;opacity:.9}
+#fPanel{margin-top:10px;background:rgba(0,0,0,.18);border-radius:16px;padding:12px}
+.flab{font-size:13px;font-weight:700;opacity:.85;margin:4px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{background:rgba(255,255,255,.16);color:#fff;padding:0 12px;min-height:38px;border-radius:99px;font-weight:500;font-size:15px}
 .chip[aria-pressed=true]{background:var(--yel);color:#2a1a12}
-.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-.frow>b{font-size:14px;min-width:3.2em}
-.frow .chips{margin:0}
-.chip.a{background:rgba(0,0,0,.22)}
-.chip.a[aria-pressed=true]{background:#fff;color:#1d4e9e}
+.chip.a[aria-pressed=true]{background:#fff;color:var(--blue)}
+.avoid{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.avoid input{width:20px;height:20px;accent-color:var(--yel)}
+.pill{display:inline-block;border-radius:6px;padding:0 7px;font-size:12.5px;font-weight:700;line-height:22px;white-space:nowrap}
+.p-wk{border:1.5px solid currentColor;line-height:19px}
+.p-ar{background:var(--blue);color:#fff}
+.p-tg{background:var(--yel);color:#2a1a12}
+.res .p-tg{background:#fff}
 </style>
 <header class="hero">
 <div class="wrap">
-<div class="top"><div class="lang" role="group" aria-label="Language 語言"><button type="button" data-l="zh" aria-pressed="true">中文</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div>
-<h1 data-i="h1">今天中午吃什麼？</h1>
-<p data-i="lead">從大家常去的店裡抽一家，不用再想了。</p>
-<div class="machine">
-<div class="screen" aria-live="polite"><div><p id="pick" data-i="press">按下抽籤</p><p id="pickSub"></p><a id="pickMap" hidden target="_blank" rel="noopener"></a></div></div>
-<div class="ctrl">
-<button id="go" type="button" data-i="go">抽！</button>
-<label><input type="checkbox" id="avoid" checked> <span data-i="avoid">避開兩天內吃過的</span></label>
-</div>
-<div class="frow"><b data-i="dir">方向</b><div class="chips" id="areas"></div></div>
-<div class="frow"><b data-i="kind">種類</b><div class="chips" id="chips"></div></div>
+<div class="top"><h1 data-i="h1">今天中午吃什麼？</h1><div class="lang" role="group" aria-label="Language 語言"><button type="button" data-l="zh" aria-pressed="true">中文</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div>
+<div class="res idle" id="res" aria-live="polite"><span id="idleTxt" data-i="idle">按下方「抽！」選一家</span><div id="resBody" hidden><p id="pick"></p><p id="pickNick"></p><div id="pickMeta"></div><p id="pickNote"></p><div class="acts2"><a id="goMap" target="_blank" rel="noopener" data-i="goMap">走過去</a></div></div></div>
+<div class="fbar"><button type="button" id="fBtn2" aria-expanded="false" aria-controls="fPanel">篩選</button><span id="poolN"></span></div>
+<div id="fPanel" hidden>
+<div class="flab" data-i="dir">方向</div><div class="chips" id="areas"></div>
+<div class="flab" data-i="kind">種類</div><div class="chips" id="chips"></div>
+<label class="avoid"><input type="checkbox" id="avoid" checked> <span data-i="avoid">避開兩天內吃過的</span></label>
 </div>
 </div>
 </header>
 
 <style>
-main{padding:28px 0 48px}
-h2{font-size:24px;margin:0 0 4px}
-.hint{color:var(--mute);margin:0 0 14px;font-size:14px}
-.banner{background:var(--card);border:2px solid var(--yel);border-radius:14px;padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+main{padding:22px 0 24px}
+h2{font-size:22px;margin:0 0 2px}
+.hint{color:var(--mute);margin:0 0 12px;font-size:14px}
+.banner{background:var(--card);border:2px solid var(--yel);border-radius:14px;padding:10px 14px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 #list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+#list li{display:flex;gap:4px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 12px 8px 4px}
 #list li.off{opacity:.5}
-#list .nm{font-weight:700;font-size:17px}
-#list .nk{font-weight:500;color:var(--mute);margin-left:6px;font-size:15px}
-#list .meta{color:var(--mute);font-size:14px}
-.tag{display:inline-block;background:var(--yel);color:#2a1a12;border-radius:6px;padding:0 8px;font-size:13px;font-weight:700;margin:2px 6px 2px 0}
-.wk{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:0 7px;font-size:13px;font-weight:700;margin:2px 6px 2px 0;color:var(--ink)}
-.area{display:inline-block;background:#1d4e9e;color:#fff;border-radius:6px;padding:0 8px;font-size:13px;font-weight:700;margin:2px 6px 2px 0}
-#list input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
-.acts{display:flex;gap:6px;align-items:center}
-.acts a{color:var(--red);font-weight:700;font-size:14px;padding:10px 4px}
-.acts button{min-width:44px;background:transparent;color:var(--mute);border:1px solid var(--line);padding:0 10px}
+.ck{display:grid;place-items:center;width:44px;height:44px;flex:none;cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:var(--red);margin:0}
+.bd{flex:1;padding-top:8px}
+.r1{display:flex;align-items:baseline;gap:6px}
+.nmw{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm{font-weight:700;font-size:17px}
+.nk{color:var(--mute);font-size:14px;margin-left:6px}
+.side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding-top:9px}
+.wk{font-weight:700;font-size:14px;color:var(--red);white-space:nowrap}
+.side a{font-size:13px;font-weight:700;color:var(--red);padding:6px 0 6px 8px}
+.r2{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px;font-size:13px;color:var(--mute)}
+.r3{display:flex;gap:6px;margin-top:8px}
+.r3 button{background:transparent;color:var(--ink);border:1px solid var(--line);padding:0 14px}
 .btn{background:var(--red);color:#fff;font-weight:700;padding:0 18px}
 .ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:0 14px}
-#status{font-size:14px;color:var(--mute);display:block;margin-top:12px}
+#status{font-size:14px;color:var(--mute);display:block;margin-top:10px}
 </style>
 <main class="wrap">
 <h2 data-i="list">店家清單</h2>
-<p class="hint" data-i="hint">取消勾選＝我這次不抽這家，只影響你自己，不會改到別人的清單。</p>
+<p class="hint" data-i="hint">依步行時間排序。取消勾選＝我不抽這家，只影響你自己。</p>
 <div class="banner" id="bCustom" hidden><span id="bText"></span><button class="ghost" id="reset" type="button"></button></div>
 <ul id="list"></ul>
 <p class="hint" data-i="walkNote" style="margin-top:10px">步行時間是 Google 地圖從台大凝態中心出發的估計。</p>
+<p class="hint" data-i="home">小提示：在手機瀏覽器選「加入主畫面」，就能像 App 一樣開啟。</p>
 <span id="status"></span>
 
 <style>
-details{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+details{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 summary{cursor:pointer;font-weight:700;min-height:28px}
 details h3{font-size:17px;margin:18px 0 6px}
 form.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -117,11 +131,12 @@ textarea{width:100%;min-height:110px;margin-top:6px;border:1px solid var(--line)
 <form class="add" id="add">
 <input id="fName" required maxlength="40" data-p="pName" placeholder="店名">
 <input id="fNick" maxlength="30" data-p="pNick" placeholder="綽號／英文名（選填）">
-<input id="fArea" maxlength="24" list="areaList" data-p="pArea" placeholder="方向（例：118巷 Lane 118）">
+<input id="fArea" maxlength="24" list="areaList" data-p="pArea" placeholder="方向">
 <input id="fWalk" type="number" min="1" max="99" inputmode="numeric" data-p="pWalk" placeholder="步行分鐘（選填）">
-<input id="fNote" maxlength="80" data-p="pNote" placeholder="備註（選填）">
-<input class="w" id="fTags" maxlength="120" data-p="pTags" placeholder="種類標籤，用逗號分開（例：麵食, 中式）">
+<input class="w" id="fTags" maxlength="120" data-p="pTags" placeholder="種類標籤">
+<input class="w" id="fNote" maxlength="80" data-p="pNote" placeholder="備註（選填）">
 <input class="w" id="fMap" maxlength="300" type="url" data-p="pMap" placeholder="Google 地圖連結（選填）">
+<input class="w" id="fLL" maxlength="40" data-p="pLL" placeholder="座標（選填）">
 <datalist id="areaList"></datalist>
 <div class="row w"><button class="btn" id="fBtn" type="submit" data-i="add">新增</button><button class="ghost" id="fCancel" type="button" hidden data-i="cancel">取消修改</button><button class="ghost" id="undo" type="button" hidden data-i="undo">復原刪除</button></div>
 </form>
@@ -134,32 +149,44 @@ textarea{width:100%;min-height:110px;margin-top:6px;border:1px solid var(--line)
 </details>
 </main>
 
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 35%)}
+#go{display:block;width:100%;max-width:688px;margin:0 auto;min-height:60px;border-radius:18px;background:var(--red);color:#fff;font-weight:900;font-size:24px;box-shadow:0 5px 0 #8f1f0f}
+#go:active{transform:translateY(3px);box-shadow:0 2px 0 #8f1f0f}
+#go:disabled{opacity:.55}
+</style>
+<div class="dock"><button id="go" type="button" data-i="go">抽！</button></div>
+
 <script>
 {
 const TEMPLATE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const T={
-zh:{h1:'今天中午吃什麼？',lead:'從大家常去的店裡抽一家，不用再想了。',press:'按下抽籤',go:'抽！',again:'再抽一次',avoid:'避開兩天內吃過的',all:'全部',dir:'方向',kind:'種類',filter:'種類篩選（可複選）',filterA:'方向篩選（可複選）',pArea:'方向（例：118巷 Lane 118）',pWalk:'步行分鐘（選填）',walk:'步行 # 分鐘',walkNote:'步行時間是 Google 地圖從台大凝態中心出發的估計。',list:'店家清單',hint:'取消勾選＝我這次不抽這家，只影響你自己，不會改到別人的清單。',map:'地圖',adm:'管理清單（給負責維護的人）',admCloud:'這裡的修改會直接同步給所有打開這個網頁的人。',admLocal:'這裡的修改先存在你這台裝置。要讓大家都看到，請用下方「更新給所有人」。',addT:'新增店家',editT:'修改店家',pName:'店名',pNick:'綽號／英文名（選填）',pTags:'種類標籤，用逗號分開（例：麵食, 中式）',pNote:'備註（選填）',pMap:'Google 地圖連結（選填）',add:'新增',saveEdit:'儲存修改',cancel:'取消修改',undo:'復原刪除',expT:'更新給所有人（GitHub）',expHint:'改好之後，把新版 index.html 覆蓋到 GitHub 上，大家重新整理就會看到新清單。',copyHtml:'複製新版 index.html',dl:'下載 index.html',bk:'備份／匯入',copy:'複製',copied:'已複製',imp:'匯入',empty:'清單是空的，請到下方「管理清單」新增店家。',none:'目前沒有可抽的店家',chosen:'就決定是你了',include:'納入抽籤：',edit:'改',del:'刪',editL:'修改 ',delL:'刪除 ',custom:'你正在使用這台裝置上修改過的清單。',customNew:'預設清單已經更新，你目前用的是自己修改過的版本。',reset:'恢復預設清單',useNew:'改用新的預設清單',sCloud:'已連上雲端，管理清單的修改會同步給所有人',sSaving:'儲存中…',sSaved:'已儲存，所有人都會看到',sLocalSaved:'已存在這台裝置',sRO:'你只有檢視權限，修改只存在這台裝置',sConf:'清單在別處被更新，已載入最新版本',sFail:'雲端儲存失敗，已先存在這台裝置',sBad:'匯入格式不對，請貼上「備份」裡的那種文字'},
-en:{h1:'What’s for lunch?',lead:'Draw one of the group’s usual places and stop deciding.',press:'Press to draw',go:'Draw!',again:'Draw again',avoid:'Skip places I ate at in the last 2 days',all:'All',dir:'Area',kind:'Food',filter:'Filter by food type (pick several)',filterA:'Filter by area (pick several)',pArea:'Area (e.g. 118巷 Lane 118)',pWalk:'Walking minutes (optional)',walk:'# min walk',walkNote:'Walking times are Google Maps estimates from NTU CCMS.',list:'Places',hint:'Untick a place to leave it out of your draws. It only affects you, not anyone else’s list.',map:'Map',adm:'Manage list (for whoever maintains it)',admCloud:'Changes here sync to everyone who opens this page.',admLocal:'Changes here are saved on this device first. To update everyone, use “Update for everyone” below.',addT:'Add a place',editT:'Edit place',pName:'Name',pNick:'Nickname / English name (optional)',pTags:'Food tags, comma separated (e.g. noodles, Chinese)',pNote:'Note (optional)',pMap:'Google Maps link (optional)',add:'Add',saveEdit:'Save',cancel:'Cancel edit',undo:'Undo delete',expT:'Update for everyone (GitHub)',expHint:'When you’re done, replace index.html on GitHub with the new one. Everyone sees the new list after a refresh.',copyHtml:'Copy new index.html',dl:'Download index.html',bk:'Backup / import',copy:'Copy',copied:'Copied',imp:'Import',empty:'The list is empty. Add places under “Manage list” below.',none:'Nothing to draw from right now',chosen:'This is the one',include:'Include in draw: ',edit:'Edit',del:'Del',editL:'Edit ',delL:'Delete ',custom:'You’re using a list you edited on this device.',customNew:'The default list has been updated; you’re still on your edited copy.',reset:'Restore default list',useNew:'Switch to new default',sCloud:'Connected: list changes sync to everyone',sSaving:'Saving…',sSaved:'Saved for everyone',sLocalSaved:'Saved on this device',sRO:'View-only access: changes stay on this device',sConf:'The list was updated elsewhere; loaded the latest version',sFail:'Cloud save failed; saved on this device for now',sBad:'That format isn’t right. Paste text like the one in Backup.'}};
+zh:{h1:'今天中午吃什麼？',idle:'按下方「抽！」選一家',go:'抽！',again:'再抽一次',avoid:'避開兩天內吃過的',all:'全部',dir:'方向',kind:'種類',filter:'種類篩選',filterA:'方向篩選',fbtn:'篩選',pool:'可抽 # 家',goMap:'走過去',list:'店家清單',hint:'依步行時間排序。取消勾選＝我不抽這家，只影響你自己。',walkNote:'步行時間是 Google 地圖從台大凝態中心出發的估計。',home:'小提示：在手機瀏覽器選「加入主畫面」，就能像 App 一樣開啟。',map:'地圖',walk:'步行 # 分鐘',walkS:'# 分',adm:'管理清單（給負責維護的人）',admCloud:'這裡的修改會直接同步給所有打開這個網頁的人。',admLocal:'這裡的修改先存在你這台裝置。要讓大家都看到，請用下方「更新給所有人」。',addT:'新增店家',editT:'修改店家',pName:'店名',pNick:'綽號／英文名（選填）',pArea:'方向（例：118巷 Lane 118）',pWalk:'步行分鐘（選填）',pTags:'種類標籤，用逗號分開（例：麵食, 中式）',pNote:'備註（選填）',pMap:'Google 地圖連結（選填）',pLL:'座標「緯度,經度」（選填，導航用）',add:'新增',saveEdit:'儲存修改',cancel:'取消修改',undo:'復原刪除',expT:'更新給所有人（GitHub）',expHint:'改好之後，把新版 index.html 覆蓋到 GitHub 上，大家重新整理就會看到新清單。',copyHtml:'複製新版 index.html',dl:'下載 index.html',bk:'備份／匯入',copy:'複製',copied:'已複製',imp:'匯入',empty:'清單是空的，請到下方「管理清單」新增店家。',none:'沒有符合條件的店家，請放寬篩選',include:'納入抽籤：',edit:'修改',del:'刪除',editL:'修改 ',delL:'刪除 ',custom:'你正在使用這台裝置上修改過的清單。',customNew:'預設清單已經更新，你目前用的是自己修改過的版本。',reset:'恢復預設清單',useNew:'改用新的預設清單',sCloud:'已連上雲端，管理清單的修改會同步給所有人',sSaving:'儲存中…',sSaved:'已儲存，所有人都會看到',sLocalSaved:'已存在這台裝置',sRO:'你只有檢視權限，修改只存在這台裝置',sConf:'清單在別處被更新，已載入最新版本',sFail:'雲端儲存失敗，已先存在這台裝置',sBad:'匯入格式不對，請貼上「備份」裡的那種文字'},
+en:{h1:'What\'s for lunch?',idle:'Tap “Draw!” below to pick a place',go:'Draw!',again:'Draw again',avoid:'Skip places I ate at in the last 2 days',all:'All',dir:'Area',kind:'Food',filter:'Food filter',filterA:'Area filter',fbtn:'Filters',pool:'# places in the draw',goMap:'Walk there',list:'Places',hint:'Sorted by walking time. Untick a place to leave it out of your draws; it only affects you.',walkNote:'Walking times are Google Maps estimates from NTU CCMS.',home:'Tip: use “Add to Home Screen” in your phone browser to open this like an app.',map:'Map',walk:'# min walk',walkS:'# min',adm:'Manage list (for whoever maintains it)',admCloud:'Changes here sync to everyone who opens this page.',admLocal:'Changes here are saved on this device first. To update everyone, use “Update for everyone” below.',addT:'Add a place',editT:'Edit place',pName:'Name',pNick:'Nickname / English name (optional)',pArea:'Area (e.g. 118巷 Lane 118)',pWalk:'Walking minutes (optional)',pTags:'Food tags, comma separated (e.g. noodles, Chinese)',pNote:'Note (optional)',pMap:'Google Maps link (optional)',pLL:'Coordinates “lat,lng” (optional, for navigation)',add:'Add',saveEdit:'Save',cancel:'Cancel edit',undo:'Undo delete',expT:'Update for everyone (GitHub)',expHint:'When you\'re done, replace index.html on GitHub with the new one. Everyone sees the new list after a refresh.',copyHtml:'Copy new index.html',dl:'Download index.html',bk:'Backup / import',copy:'Copy',copied:'Copied',imp:'Import',empty:'The list is empty. Add places under “Manage list” below.',none:'Nothing matches — loosen the filters',include:'Include in draw: ',edit:'Edit',del:'Delete',editL:'Edit ',delL:'Delete ',custom:'You\'re using a list you edited on this device.',customNew:'The default list has been updated; you\'re still on your edited copy.',reset:'Restore default list',useNew:'Switch to new default',sCloud:'Connected: list changes sync to everyone',sSaving:'Saving…',sSaved:'Saved for everyone',sLocalSaved:'Saved on this device',sRO:'View-only access: changes stay on this device',sConf:'The list was updated elsewhere; loaded the latest version',sFail:'Cloud save failed; saved on this device for now',sBad:'That format isn\'t right. Paste text like the one in Backup.'}};
 const $=s=>document.getElementById(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='lunchPicker.custom',OK='lunchPicker.off',RK='lunchPicker.recent',LK='lunchPicker.lang',DAYS=2;
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const splitTags=v=>[...new Set(String(v||'').split(/[,，、;；]/).map(x=>x.trim().slice(0,24)).filter(Boolean))].slice(0,8);
-const norm=arr=>(Array.isArray(arr)?arr:[]).filter(x=>x&&x.name).map((x,i)=>({id:String(x.id||'i'+i+Date.now().toString(36)),name:String(x.name).slice(0,40),nick:String(x.nick||'').slice(0,30),tags:Array.isArray(x.tags)?splitTags(x.tags.join(',')):splitTags(x.tag),area:String(x.area||'').trim().slice(0,24),walk:(+x.walk>0&&+x.walk<100)?Math.round(+x.walk):null,note:String(x.note||'').slice(0,80),map:/^https:\/\//.test(x.map||'')?String(x.map).slice(0,300):''}));
+const okLL=v=>/^-?\d{1,2}(\.\d+)?,\s*-?\d{1,3}(\.\d+)?$/.test(String(v||'').trim())?String(v).replace(/\s/g,''):'';
+const okWalk=v=>(+v>0&&+v<100)?Math.round(+v):null;
+const norm=arr=>(Array.isArray(arr)?arr:[]).filter(x=>x&&x.name).map((x,i)=>({id:String(x.id||'i'+i+Date.now().toString(36)),name:String(x.name).slice(0,40),nick:String(x.nick||'').slice(0,30),area:String(x.area||'').trim().slice(0,24),walk:okWalk(x.walk),tags:Array.isArray(x.tags)?splitTags(x.tags.join(',')):splitTags(x.tag),note:String(x.note||'').slice(0,80),map:/^https:\/\//.test(x.map||'')?String(x.map).slice(0,300):'',ll:okLL(x.ll)}));
 const hash=s=>{let h=5381;for(const c of s)h=(h*33+c.codePointAt(0))|0;return String(h)};
 const DEF=norm(JSON.parse($('data').textContent).stores),DEFH=hash(JSON.stringify(DEF));
-let stores=DEF.map(s=>({...s,tags:[...s.tags]})),custom=false,defChanged=false;
+const clone=a=>a.map(s=>({...s,tags:[...s.tags]}));
+let stores=clone(DEF),custom=false,defChanged=false;
 let off=ls.get(OK)||{},api=null,canWrite=true,timer=null,editing=null,lastDel=null,filter=new Set(),areaF=new Set(),drawn=null,statusKey='';
 let lang=ls.get(LK)||(/^zh/i.test(navigator.language||'zh')?'zh':'en');
 const t=k=>T[lang][k];
-const wtxt=s=>s.walk?t('walk').replace('#',s.walk):'';
+const wtxt=(s,k='walk')=>s.walk?t(k).replace('#',s.walk):'';
 const title=s=>lang==='en'&&s.nick?s.nick:s.name, sub=s=>lang==='en'&&s.nick?s.name:s.nick;
+const navUrl=s=>'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(s.ll||s.name);
 
 function setStatus(k){statusKey=k;$('status').textContent=k?t(k):''}
 function applyLang(){
   document.documentElement.lang=lang==='zh'?'zh-Hant-TW':'en';
   document.title=lang==='zh'?'午餐抽籤 Lunch Picker':'Lunch Picker 午餐抽籤';
-  for(const el of document.querySelectorAll('[data-i]'))if(!(el.id==='pick'&&drawn))el.textContent=t(el.dataset.i);
+  for(const el of document.querySelectorAll('[data-i]'))el.textContent=t(el.dataset.i);
   for(const el of document.querySelectorAll('[data-p]')){el.placeholder=t(el.dataset.p);el.setAttribute('aria-label',t(el.dataset.p))}
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===lang);
   $('go').textContent=t(drawn?'again':'go');
@@ -167,8 +194,8 @@ function applyLang(){
   $('chips').setAttribute('aria-label',t('filter'));$('areas').setAttribute('aria-label',t('filterA'));
   setStatus(statusKey);showPick();render();
 }
-function allTags(){return [...new Set(stores.flatMap(s=>s.tags))]}
-function allAreas(){return [...new Set(stores.map(s=>s.area).filter(Boolean))]}
+const allTags=()=>[...new Set(stores.flatMap(s=>s.tags))];
+const allAreas=()=>[...new Set(stores.map(s=>s.area).filter(Boolean))];
 function pool(){
   let p=stores.filter(s=>!off[s.id]&&(!filter.size||s.tags.some(x=>filter.has(x)))&&(!areaF.size||areaF.has(s.area)));
   if($('avoid').checked){
@@ -181,29 +208,37 @@ function pool(){
 function showPick(){
   if(!drawn)return;
   const s=stores.find(x=>x.id===drawn);if(!s)return;
+  $('res').classList.remove('idle');$('idleTxt').hidden=true;$('resBody').hidden=false;
   $('pick').textContent=title(s);
-  $('pickSub').textContent=[sub(s),wtxt(s),s.area,s.tags.join('・'),s.note].filter(Boolean).join('　')||t('chosen');
-  const m=$('pickMap');m.hidden=!s.map;if(s.map){m.href=s.map;m.textContent=t('map')+' ↗'}
+  $('pickNick').textContent=sub(s);$('pickNick').hidden=!sub(s);
+  $('pickMeta').innerHTML=(s.walk?`<span class="pill p-wk">${esc(wtxt(s))}</span>`:'')+(s.area?`<span class="pill p-ar">${esc(s.area)}</span>`:'')+s.tags.map(x=>`<span class="pill p-tg">${esc(x)}</span>`).join('');
+  $('pickNote').textContent=s.note;$('pickNote').hidden=!s.note;
+  $('goMap').href=navUrl(s);
 }
 function render(){
-  const tg=allTags();
+  const tg=allTags(),ar=allAreas();
   for(const f of [...filter])if(!tg.includes(f))filter.delete(f);
-  $('chips').innerHTML=[t('all'),...tg].map((x,i)=>`<button type="button" class="chip" data-t="${i?esc(x):''}" aria-pressed="${i?filter.has(x):!filter.size}">${esc(x)}</button>`).join('');
-  const ar=allAreas();
   for(const f of [...areaF])if(!ar.includes(f))areaF.delete(f);
-  $('areas').innerHTML=[t('all'),...ar].map((x,i)=>`<button type="button" class="chip a" data-t="${i?esc(x):''}" aria-pressed="${i?areaF.has(x):!areaF.size}">${esc(x)}</button>`).join('');
+  const chip=(x,i,set,cls)=>`<button type="button" class="chip${cls}" data-t="${i?esc(x):''}" aria-pressed="${i?set.has(x):!set.size}">${esc(x)}</button>`;
+  $('areas').innerHTML=[t('all'),...ar].map((x,i)=>chip(x,i,areaF,' a')).join('');
+  $('chips').innerHTML=[t('all'),...tg].map((x,i)=>chip(x,i,filter,'')).join('');
   $('areaList').innerHTML=ar.map(x=>`<option value="${esc(x)}">`).join('');
+  const nf=filter.size+areaF.size+($('avoid').checked?0:1);
+  $('fBtn2').textContent=t('fbtn')+(filter.size+areaF.size?` · ${filter.size+areaF.size}`:'')+($('fPanel').hidden?' ▾':' ▴');
   const adm=$('admin').open;
-  $('list').innerHTML=stores.map(s=>`<li class="${off[s.id]?'off':''}" data-id="${esc(s.id)}">
-<input type="checkbox" ${off[s.id]?'':'checked'} aria-label="${esc(t('include')+title(s))}" data-a="on">
-<div><div><span class="nm">${esc(title(s))}</span>${sub(s)?`<span class="nk">${esc(sub(s))}</span>`:''}</div><div class="meta">${s.walk?`<span class="wk">${esc(wtxt(s))}</span>`:''}${s.area?`<span class="area">${esc(s.area)}</span>`:''}${s.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${esc(s.note)}</div></div>
-<div class="acts">${s.map?`<a href="${esc(s.map)}" target="_blank" rel="noopener">${t('map')} ↗</a>`:''}${adm?`<button type="button" data-a="edit" aria-label="${esc(t('editL')+s.name)}">${t('edit')}</button><button type="button" data-a="del" aria-label="${esc(t('delL')+s.name)}">${t('del')}</button>`:''}</div></li>`).join('')||`<li><div></div><div class="meta">${t('empty')}</div><div></div></li>`;
+  const sorted=[...stores].sort((a,b)=>(a.walk??999)-(b.walk??999));
+  $('list').innerHTML=sorted.map(s=>`<li class="${off[s.id]?'off':''}" data-id="${esc(s.id)}">
+<label class="ck"><input type="checkbox" ${off[s.id]?'':'checked'} aria-label="${esc(t('include')+title(s))}" data-a="on"></label>
+<div class="bd"><div class="r1"><span class="nmw"><span class="nm">${esc(title(s))}</span>${sub(s)?`<span class="nk">${esc(sub(s))}</span>`:''}</span></div>
+<div class="r2">${s.area?`<span class="pill p-ar">${esc(s.area)}</span>`:''}${s.tags.map(x=>`<span class="pill p-tg">${esc(x)}</span>`).join('')}${s.note?`<span>${esc(s.note)}</span>`:''}</div>
+${adm?`<div class="r3"><button type="button" data-a="edit" aria-label="${esc(t('editL')+s.name)}">${t('edit')}</button><button type="button" data-a="del" aria-label="${esc(t('delL')+s.name)}">${t('del')}</button></div>`:''}</div><div class="side">${s.walk?`<span class="wk">${esc(wtxt(s,'walkS'))}</span>`:''}${s.map?`<a href="${esc(s.map)}" target="_blank" rel="noopener">${t('map')} ↗</a>`:''}</div></li>`).join('')||`<li><div class="bd" style="padding:8px">${t('empty')}</div></li>`;
   $('bCustom').hidden=!custom;
   if(custom){$('bText').textContent=t(defChanged?'customNew':'custom');$('reset').textContent=t(defChanged?'useNew':'reset')}
   $('admHint').textContent=t(api&&canWrite?'admCloud':'admLocal');
   $('io').value=JSON.stringify(stores,null,1);
   const n=pool().length;
-  if(!$('go').dataset.busy){$('go').disabled=!n;if(!n)$('pickSub').textContent=t('none');else if(!drawn)$('pickSub').textContent=''}
+  $('poolN').textContent=n?t('pool').replace('#',n):t('none');
+  if(!$('go').dataset.busy)$('go').disabled=!n;
 }
 function buildHTML(list){
   const json=JSON.stringify({stores:list,sample:false}).replace(/</g,'\\u003c');
@@ -213,7 +248,7 @@ function saveLocal(){custom=true;defChanged=false;ls.set(LS,{stores,base:DEFH});
 function commit(){
   render();
   if(api&&canWrite){setStatus('sSaving');clearTimeout(timer);timer=setTimeout(publish,1800)}
-  else saveLocal(),render();
+  else{saveLocal();render()}
 }
 async function publish(){
   try{await api.publish(buildHTML(stores));setStatus('sSaved')}
@@ -230,52 +265,55 @@ function loadLocal(){
 function stopEdit(){editing=null;$('add').reset();$('fBtn').textContent=t('add');$('formTitle').textContent=t('addT');$('fCancel').hidden=true}
 
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;ls.set(LK,lang);applyLang()});
+$('fBtn2').addEventListener('click',()=>{const p=$('fPanel');p.hidden=!p.hidden;$('fBtn2').setAttribute('aria-expanded',!p.hidden);render()});
 $('admin').addEventListener('toggle',render);
 $('add').addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('fName').value.trim();if(!name)return;
   const m=$('fMap').value.trim();
-  const d={name,nick:$('fNick').value.trim(),area:$('fArea').value.trim().slice(0,24),walk:(+$('fWalk').value>0&&+$('fWalk').value<100)?Math.round(+$('fWalk').value):null,tags:splitTags($('fTags').value),note:$('fNote').value.trim(),map:/^https:\/\//.test(m)?m:''};
+  const d={name,nick:$('fNick').value.trim(),area:$('fArea').value.trim().slice(0,24),walk:okWalk($('fWalk').value),tags:splitTags($('fTags').value),note:$('fNote').value.trim(),map:/^https:\/\//.test(m)?m:'',ll:okLL($('fLL').value)};
   const cur=editing&&stores.find(s=>s.id===editing);
   if(cur)Object.assign(cur,d);else stores.push({id:'s'+Date.now().toString(36),...d});
   stopEdit();$('fName').focus();commit();
 });
 $('fCancel').addEventListener('click',stopEdit);
+$('list').addEventListener('change',e=>{
+  if(e.target.dataset.a!=='on')return;
+  const id=e.target.closest('li').dataset.id;
+  if(e.target.checked)delete off[id];else off[id]=true;ls.set(OK,off);render();
+});
 $('list').addEventListener('click',e=>{
-  const li=e.target.closest('li[data-id]');if(!li)return;
-  const s=stores.find(x=>x.id===li.dataset.id),a=e.target.dataset.a;
-  if(a==='on'){if(e.target.checked)delete off[s.id];else off[s.id]=true;ls.set(OK,off);render()}
-  else if(a==='edit'){editing=s.id;$('fName').value=s.name;$('fNick').value=s.nick;$('fTags').value=s.tags.join(', ');$('fArea').value=s.area;$('fWalk').value=s.walk||'';$('fNote').value=s.note;$('fMap').value=s.map;$('fBtn').textContent=t('saveEdit');$('formTitle').textContent=t('editT');$('fCancel').hidden=false;$('fName').focus()}
-  else if(a==='del'){const i=stores.indexOf(s);lastDel={s,i};stores.splice(i,1);$('undo').hidden=false;commit()}
+  const a=e.target.dataset.a;if(a!=='edit'&&a!=='del')return;
+  const s=stores.find(x=>x.id===e.target.closest('li').dataset.id);
+  if(a==='edit'){editing=s.id;$('fName').value=s.name;$('fNick').value=s.nick;$('fArea').value=s.area;$('fWalk').value=s.walk||'';$('fTags').value=s.tags.join(', ');$('fNote').value=s.note;$('fMap').value=s.map;$('fLL').value=s.ll;$('fBtn').textContent=t('saveEdit');$('formTitle').textContent=t('editT');$('fCancel').hidden=false;$('fName').focus()}
+  else{const i=stores.indexOf(s);lastDel={s,i};stores.splice(i,1);$('undo').hidden=false;commit()}
 });
 $('undo').addEventListener('click',()=>{if(lastDel){stores.splice(lastDel.i,0,lastDel.s);lastDel=null;$('undo').hidden=true;commit()}});
-$('reset').addEventListener('click',()=>{stores=DEF.map(s=>({...s,tags:[...s.tags]}));custom=false;defChanged=false;ls.del(LS);setStatus('');render()});
-$('chips').addEventListener('click',e=>{
-  const b=e.target.closest('.chip');if(!b)return;const x=b.dataset.t;
-  if(!x)filter.clear();else filter.has(x)?filter.delete(x):filter.add(x);
-  render();
-});
-$('areas').addEventListener('click',e=>{
-  const b=e.target.closest('.chip');if(!b)return;const x=b.dataset.t;
-  if(!x)areaF.clear();else areaF.has(x)?areaF.delete(x):areaF.add(x);
-  render();
-});
+$('reset').addEventListener('click',()=>{stores=clone(DEF);custom=false;defChanged=false;ls.del(LS);setStatus('');render()});
+const chipToggle=set=>e=>{const b=e.target.closest('.chip');if(!b)return;const x=b.dataset.t;if(!x)set.clear();else set.has(x)?set.delete(x):set.add(x);render()};
+$('chips').addEventListener('click',chipToggle(filter));
+$('areas').addEventListener('click',chipToggle(areaF));
 $('avoid').addEventListener('change',render);
 $('go').addEventListener('click',()=>{
   const p=pool();if(!p.length)return;
   const win=p[Math.floor(Math.random()*p.length)],el=$('pick'),go=$('go');
-  go.disabled=true;go.dataset.busy=1;el.classList.add('spin');$('pickSub').textContent='';$('pickMap').hidden=true;
+  go.disabled=true;go.dataset.busy=1;
+  $('res').classList.remove('idle');$('idleTxt').hidden=true;$('resBody').hidden=false;
+  for(const id of ['pickNick','pickMeta','pickNote'])$(id).hidden=true;
+  document.querySelector('.acts2').style.visibility='hidden';
+  el.classList.add('spin');
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   let k=0;const steps=reduce?1:18;
   const tick=()=>{
     if(++k<steps){el.textContent=title(p[Math.floor(Math.random()*p.length)]);setTimeout(tick,40+k*k*1.2);return}
-    drawn=win.id;el.classList.remove('spin');showPick();
+    drawn=win.id;el.classList.remove('spin');$('pickMeta').hidden=false;document.querySelector('.acts2').style.visibility='';showPick();
     const rec=(ls.get(RK)||[]).filter(r=>r.t>Date.now()-7*864e5);rec.push({id:win.id,t:Date.now()});ls.set(RK,rec);
-    delete go.dataset.busy;go.textContent=t('again');go.disabled=false;
+    delete go.dataset.busy;go.textContent=t('again');render();
   };
   tick();
 });
-const flash=(b,ok)=>{const o=b.textContent;b.textContent=t('copied');setTimeout(()=>b.textContent=o,1500)};
+const flash=b=>{const o=b.textContent;b.textContent=t('copied');setTimeout(()=>b.textContent=o,1500)};
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('io').value);flash(e.target)}catch(x){$('io').select()}});
 $('copyHtml').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(buildHTML(stores));flash(e.target)}catch(x){$('io').value=buildHTML(stores);$('io').select()}});
 $('dl').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildHTML(stores)],{type:'text/html'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
